@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>자리뽑기^^</title>
+    <!-- <script src="/web2/randomSeat.js"></script> -->
+    <script src="./js/randomSeat.js" defer></script>
+    <style>
+      table,
+      tr,
+      td {
+        border: 1px black solid;
+        border-collapse: collapse;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div th:insert="~{fragments/header :: siteHeader('자리뽑기화면헤더')}"></div>
+    <h1>[ 자리뽑기^^ ]</h1>
+    <a href="./">서버를 통하는 경우에 홈으로</a>
+    <a th:href="@{/}">타임리프를 통해 생성한 절대경로(홈으로)</a>
+
+    <table>
+      <tr>
+        <td id="td1">td1</td>
+        <td id="td2">td2</td>
+        <td id="td3">td3</td>
+        <td id="td4">td4</td>
+      </tr>
+      <tr>
+        <td id="td5">td5</td>
+        <td id="td6">td6</td>
+        <td id="td7">td7</td>
+        <td id="td8">td8</td>
+      </tr>
+      <tr>
+        <td id="td9">td9</td>
+        <td id="td10">td10</td>
+        <td id="td11">td11</td>
+        <td id="td12">td12</td>
+      </tr>
+      <tr>
+        <td id="td13">td13</td>
+        <td id="td14">td14</td>
+        <td id="td15">td15</td>
+        <td id="td16">td16</td>
+      </tr>
+      <tr>
+        <td id="td17" colspan="4"> td17</td>
+      </tr>
+    </table>
+  </body>
+
+</html>

@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>서버에서 보내온 값 보여주기 연습</title>
+  </head>
+
+  <body>
+    <h1>[ 서버에서 보내온 값 보여주기 연습 ]</h1>
+    <a href="./">서버를 통하는 경우에 홈으로</a>
+
+    <p th:text="${string}"></p>
+    <p th:text="${num}"></p>
+    <p th:text="${person}"></p>
+    [[${person}]]
+    [[${person.name}]]
+
+    <p th:text="${abcd}">없는값부름 ㄷㄷ</p>
+    <p th:text="${str}">헷갈려서 잘못부름 ㄷㄷ</p>
+  </body>
+
+</html>

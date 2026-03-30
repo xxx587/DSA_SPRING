@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>thymeleaf3</title>
+    <style>
+      .red {
+        color: red;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>[ thymeleaf3 ]</h1>
+    <a href="../home.html" th:href="@{/}">타임리프를 통해 생성한 절대경로(홈으로)</a>
+
+    <p th:text="${str}"></p>
+    <p th:text="${num}"></p>
+    <p th:text="${list}"></p>
+    <p th:text="${people}"></p>
+    <p th:text="${map}"></p>
+
+    <h3>리스트와 맵 (내장 유틸리티 객체 사용)</h3>
+    <p th:text="${#lists.size(list)}"></p>
+    <p th:text="${#lists.contains(list, 'aaa')}"></p>
+    <p th:text="${#lists.contains(list, 'css')}"></p>
+    <p th:text="${#maps.size(map)}"></p>
+    <p th:text="${#maps.containsKey(map, 'name')}"></p>
+    <p th:text="${#maps.containsKey(map, 'price')}"></p>
+
+    <h3>th:if / th:unless 제어문, 조건부 렌더링</h3>
+
+    <div th:if="${str == '문자열'}" th:text="${str}"><span>true</span>인 경우 보인다</div>
+    <div th:if="${str == '문자열1'}"><span>true</span>인 경우 보인다</div>
+    <div th:unless="${str == '문자열1'}"><span>false</span>인 경우 보인다</div>
+
+    <h3>th:switch / th:case 제어문, 조건부 렌더링</h3>
+    <div th:switch="${num}">
+      <p th:case="1">하나</p>
+      <p th:case="2">둘</p>
+      <p th:case="3">셋</p>
+      <p th:case="4">넷</p>
+      <p th:case="*">그 밖의 숫자</p>
+    </div>
+
+    <h3>조건부 렌더링 추가</h3>
+    <p th:text="${list[3] ?: 'null인 변수를 출력시도함'}"></p>
+    <hr>
+    <p th:text="${people[0].gender}"> 필드에 저장된 값이 null일때 렌더링 여부 확인하기</p>
+    <p th:text="${people[1].gender}"> 필드에 저장된 값이 null일때 렌더링 여부 확인하기</p>
+    <p th:text="${people[1]?.gender}"> 필드에 저장된 값이 null일때 렌더링 여부 확인하기</p>
+    <p th:text="${people[2]?.gender}"> 필드에 저장된 값이 null일때 렌더링 여부 확인하기</p>
+    <!-- th:text="${people[2]?.gender}" ?가 없으면 whitelabel이 됨 -->
+    <hr>
+
+
+    <h3>요소에 클래스 부여</h3>
+    <p class="red">빨간색으로 표시되는 글씨</p>
+    <p th:classappend="red">타임리프 이용해서 클래스 부여한 p요소</p>
+    <p th:classappend="${'red'}">타임리프 이용해서 클래스 부여한 p요소</p>
+
+    <h3>th:each 반복문</h3>
+    <style>
+      table,
+      tr,
+      td {
+        border: 1px solid black;
+      }
+    </style>
+    <table>
+      <tr th:each="item, abcd : ${list}">
+        <td>
+          <span th:text="${item?:'비어있음'}"></span>
+          <span th:text="${abcd.index}"></span>
+          <span th:text="${abcd}"></span>
+        </td>
+      </tr>
+    </table>
+    <table>
+      <tr>
+        <td>이름</td>
+        <td>나이</td>
+        <td>성별</td>
+      </tr>
+      <tr th:each="person : ${people}">
+        <!-- 태그 없이 타임리프 문법 사용(특정 태그 주지 않고 가상의 요소를 이용, 특정 태그로서 렌더링 되지 않는다.) -->
+        <th:block th:if="${person != null}">
+          <td th:text="${person.name?:'정보없음'}"></td>
+          <td th:text="${person.age?:'정보없음'}"></td>
+          <td th:text="${person.gender?:'정보없음'}"></td>
+        </th:block>
+        <!-- <td th:unless="${person != null}"></td> -->
+      </tr>
+    </table>
+
+    <p th:each="item:${list}" th:text="${item?:'비어있음'}">
+    </p>
+
+    <h3>맵 출력해보기^^</h3>
+    <table>
+      <tr th:each="item : ${map}">
+        <td th:text="${item.key}"></td>
+        <td th:text="${item.value}"></td>
+      </tr>
+    </table>
+    <p>맵의 키를 불러서 값을 읽기</p>
+    <p th:text="${map.product}"></p>
+    <p th:text="${map.price}"></p>
+    <th:block th:if="${#maps.containsKey(map,'manufactu')}">
+      <p th:text="${map.manufactu}"></p>
+    </th:block>
+
+    <h3>메세지 표현식</h3>
+    <p th:text="#{admin}"></p>
+    <p th:text="#{user}"></p>
+    <p th:text="#{view.home}"></p>
+
+  </body>
+
+</html>

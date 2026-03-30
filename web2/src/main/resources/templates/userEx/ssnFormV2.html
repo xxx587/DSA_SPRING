@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.w3.org/1999/xhtml">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <script>
+      function check() {
+        const name = document.getElementById('name');
+        const ssn = document.getElementById('ssn');
+
+        if (name.value.length < 2) {
+          alert('이름을 입력하세요');
+          return false;
+        }
+
+        if (ssn.value.length != 14) {
+          alert('주번을 입력하세요');
+          return false;
+        }
+        return true;
+      }
+    </script>
+  </head>
+
+  <body>
+    <h1>개인정보입력</h1>
+    <a th:href="@{/}">홈으로</a>
+    <p th:text="${error}"></p>
+    <form th:action="@{/users/ssnFormV2}" method="post" onsubmit="return check();" th:object="${residentForm}">
+      이름 <input type="text" name="name" id="name" th:field="*{name}">
+      주민등록번호 <input type="text" name="ssn" id="ssn" placeholder="000000-0000000형식으로 입력"  th:field="*{ssn}">
+      <input type="submit" value="입력">
+    </form>
+  </body>
+
+</html>

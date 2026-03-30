@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>thymeleaf1</title>
+    <link rel="stylesheet" href="../../static/css/style.css" th:href="@{/css/style.css}">
+    <!-- 외부 스타일 시트를 참조하여 h1을 초록색으로 바꾸세요 로컬에서 열어도 초록 서버 URL통해서 열어도 초록 -->
+  </head>
+
+  <body>
+    <h1>[ thymeleaf1 ]</h1>
+
+    <!--    <a th:href="@{/}">홈으로</a>-->
+    <!-- 파일시스템 내에서 홈으로 가는 링크 -->
+    <!-- <a href="../home.html">파일시스템 내에서 홈으로</a> -->
+    <!-- 스프링부트 서버를 통하는 경우에 홈으로 가는 상대경로 링크 / context-path 또는 url 계층구조에 영향을 받으므로 불안정함-->
+    <!-- <a href="../">서버를 통하는 경우에 홈으로</a> -->
+    <!-- 스프링부트 서버를 통하는 경우에 홈으로 가는 절대경로 링크를 URL표현식을 통해서 생성 -->
+    <a href="../home.html" th:href="@{/}">타임리프를 통해 생성한 절대경로(홈으로)</a>
+
+    <h2>*값출력 : th:text</h2>
+    <!-- 1. 속성값으로 텍스트 치환 출력 -->
+    <p th:text="${str}">ㅇㅅㅇ</p>
+    <p th:text="${num}">ㅇㅅㅇ</p>
+    <p th:text="${p}">ㅇㅅㅇ</p>
+
+    <h2>*값출력 : 인라인방식</h2>
+    <!-- 2. 인라인 표현으로 출력 -->
+    <p>[[${str}]]ㅇㅅㅇ</p>
+
+    <h2>*값출력 : th:utext</h2>
+    <!-- th:text와 th:utext차이 알아보기 -->
+    <!-- text는 HTML을 문자 그대로 출력-->
+    <p th:text="${tag}">ㅇㅅㅇ</p>
+    <!-- utext는 태그를 렌더링 하여 출력-->
+    <p th:utext="${tag}">ㅇㅅㅇ</p>
+
+    <h2>*주석</h2>
+    <!--/*<p th:text="${str}">ㅇㅅㅇ</p>일반주석은 개발자도구에서 확인할 수 있다 */-->
+    <!-- 타임리프주석 :  서버렌더링 타이밍에 가려짐 -->
+    <h2>* 연산자</h2>
+    <p th:text="${num}">ㅇㅅㅇ</p>
+    <!-- 산술연산자 -->
+    <p th:text="${num+1}">ㅇㅅㅇ</p>
+    <!-- 비교연산자 < > <= >= == != -->
+    <p th:text="${num > 100}">ㅇㅅㅇ</p>
+    <p th:text="${num gt 100}">ㅇㅅㅇ</p>
+    &nbsp;
+    &copy;
+    &gt;
+
+    <!-- 논리연산자 : and or not -->
+    <p th:text="${num gt 100 and num le 100}">true</p>
+    <p th:text="${num gt 100 or num le 100}">true</p>
+    <p th:text="${num % 300 == 0}">true</p>
+
+    <p><img src="/web2/img/aaa.png" alt=""></p>
+    <p><img th:src="@{/img/aaa.png}" alt=""></p>
+    <p><a th:href="${url}">구글로가기(url을 표현하는 문자열을 변수에 담아옴)</a></p>
+    <p><a th:href="@{${url}}">구글로가기(url을 표현하는 문자열을 변수에 담아옴)</a></p>
+    <p><a th:href="@{${paramView3}}">파라미터 연습페이지 3으로 이동</a></p>
+
+    <!-- URL경로에 변수 넣기 -->
+    <p><a th:href="@{/param/input4?(id=${str},age=${num})}">서버에서 받아온 값으로 쿼리 스트링 생성하기 - RequestParam방식 요청</a></p>
+    <p><a th:href="@{/param/input5/{age}(age=${num})}">경로에 변수넣기 - PathVariable방식 요청</a></p>
+
+    <img src="../../static/img/aaa.png" th:src="@{/img/aaa.png}" alt="smile">
+
+    <h2>th:object로 객체 출력하기</h2>
+    <p th:text="${person}">controller에서 보내준 객체 출력하기</p>
+    <ul th:object="${person}">
+      <li th:text="*{name}">이름</li>
+      <li th:text="*{age}">나이</li>
+      <li th:text="*{gender ?:'성별정보가 없습니다'}">성별</li>
+      <!-- <li th:text="*{aaa}">없는 변수이름을 부르는 경우</li> -->
+      <!-- 없는 필드를 부르는 경우는 에러가 난다 -->
+    </ul>
+
+    <ul>
+      <li th:text="${person.name}">이름</li>
+      <li th:text="${person.age}">나이</li>
+      <li th:text="${person.gender ?:'성별정보가 없습니다'}">성별</li>
+    </ul>
+
+    <form action="" method="get" th:object="${person}">
+      <label for="name">이름:
+        <input type="text" th:field="*{name}">
+      </label>
+      <label for="age">나이:
+        <input type="number" th:field="*{age}">
+      </label>
+      <label for="gender">성별:
+        <input type="text" th:field="*{gender}" placeholder="성별을 입력하세요">
+      </label>
+    </form>
+    <p th:object="${person}" th:text="*{name}">이름이 나올까?</p>
+
+
+    <h2>지역변수 설정</h2>
+    <div th:with="kim=${person.name}">
+      <span th:text="${kim}">킴행근</span>
+    </div>
+  </body>
+
+</html>

@@ -1,0 +1,11 @@
+<!-- navigationbar.html -->
+<nav th:fragment="navbar(melong)">
+  <a th:href="@{/}">홈으로 버튼^^</a>
+  <span th:text="${melong}"></span>
+  <ul>
+    <li><a th:href="@{/random}">자리뽑기화면</a></li>
+    <li><a th:href="@{/th/thymeleaf1}">타임리프 문법 연습하기 1</a></li>
+    <li><a th:href="@{/th/thymeleaf2}">타임리프 문법 연습하기 2</a></li>
+    <li><a th:href="@{/th/thymeleaf3}">타임리프 문법 연습하기 3</a></li>
+  </ul>
+</nav>

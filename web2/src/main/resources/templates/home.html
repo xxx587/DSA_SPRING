@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" th:href="@{/css/navbar.css}">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+  </head>
+
+  <body>
+    <!-- 타임리프 fragment : 공통 UI조각을 재사용하기 위한 방법
+            템플릿 중복을 줄이고 유지보수를 단순화 -->
+    <!--/* th:insert  th:replace */-->
+    <nav th:replace="~{fragments/navigationbar :: navbar('메롱')}"></nav>
+    <th:block th:insert="~{fragments/header :: siteHeader(#{view.home})}"></th:block>
+    <h2>[ Web2 ]</h2>
+    <a href="./">서버를 통하는 경우에 홈으로</a>
+    <a th:href="@{/}">타임리프를 통해 생성한 절대경로(홈으로)</a>
+
+    <ol>
+      <li>Lombok&Logger
+        <ul>
+          <li><a th:href="@{/lom/lombok}">Lombok사용</a></li>
+          <li><a th:href="@{/lom/logger}">Logger사용</a></li>
+        </ul>
+      </li>
+      <li>서버와 값 주고받기
+        <ul>
+          <li><a th:href="@{/param/view1}">GET메서드로 parameter전달</a></li>
+          <li><a th:href="@{/param/view2}">POST메서드로 parameter전달</a></li>
+          <li><a th:href="@{/param/view3}">POST메서드로 parameter전달-객체로 전달</a></li>
+          <li><a th:href="@{/param/input4?id=abc&age=11}">GET메서드로 parameter전달-form없이 전달</a></li>
+          <li><a th:href="@{/param/input4}">GET메서드로 parameter전달-전달되는 값이 없는경우</a></li>
+          <li><a th:href="@{/param/input5/999}">GET메서드로 parameter전달-pathVariable방식</a></li>
+        </ul>
+      </li>
+      <li>Thymeleaf연습하기^^
+        <ul>
+          <li><a th:href="@{/th/modelview}">서버에서 값 보내기</a></li>
+          <li><a th:href="@{/th/thymeleaf1}">타임리프 문법 연습하기 1</a></li>
+          <li><a th:href="@{/th/thymeleaf2}">타임리프 문법 연습하기 2</a></li>
+          <li><a th:href="@{/th/thymeleaf3}">타임리프 문법 연습하기 3</a></li>
+
+        </ul>
+      </li>
+      <li>예제풀이
+        <ul>
+          <li><a th:href="@{/users/ssnFormV1}">유효성검증 예제 화면 v1</a></li>
+          <li><a th:href="@{/users/ssnFormV2}">유효성검증 예제 화면 v2</a></li>
+          <li><a th:href="@{/users/form}">유효성검증 예제 회원가입^^</a></li>
+          <li><a th:href="@{/random}">자리뽑기화면</a></li>
+        </ul>
+      </li>
+    </ol>
+  </body>
+
+</html>

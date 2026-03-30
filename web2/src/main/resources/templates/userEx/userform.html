@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>회원가입창^^</title>
+    <style>
+      .error-field-input {
+        background-color: lightcoral;
+      }
+
+      .error-msg {
+        color: red;
+      }
+    </style>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        // html요소로 렌더링 된 에러메세지를 읽어내기 (이게 더 나음 ㅇㅇ)
+        const errorLiEles = document.querySelectorAll(".error-box .error-msg");
+        errorLiEles.forEach((element) => {
+          console.log(element.textContent + "  요소읽는방법");
+        });
+      });
+    </script>
+  </head>
+  <body>
+    <h1>회원가입창</h1>
+    <form th:action="@{/users/submit}" method="post" th:object="${user}">
+      <div
+        th:if="${#fields.hasErrors()}"
+        class="error-box"
+      >
+        <ul>
+          <li
+            th:each="err: ${#fields.errors()}"
+            th:text="${err}"
+            class="error-msg"
+          ></li>
+        </ul>
+      </div>
+
+      <script th:inline="javascript">
+        // 타임리프 인라인표현으로 직접 값 사용하기  (방법만 알려주겠음 실제 사용 비권장)
+        const user = /*[[${user}]]*/ null;
+        const hasErrors = /*[[${#fields.hasErrors()}]]*/ null;
+        if (hasErrors) {
+          const errors = /*[[${#fields.errors()}]]*/ null;
+          errors.forEach((element) => {
+            console.log(element + "  타임리프 직접읽는 방법");
+          });
+        }
+      </script>
+
+      <label for="id"
+        >아이디
+        <input
+          type="text"
+          name="id"
+          id="id"
+          th:field="*{id}"
+          th:classappend="${#fields.hasErrors('id')} ? 'error-field-input'"
+        />
+        <p
+          th:if="${#fields.hasErrors('id')}"
+          th:errors="*{id}"
+          class="error-msg"
+        ></p>
+      </label>
+      <label for="name"
+        >이름
+        <input
+          type="text"
+          name="name"
+          id="name"
+          th:field="*{name}"
+          th:classappend="${#fields.hasErrors('name')} ? 'error-field-input'"
+        />
+        <p
+          th:if="${#fields.hasErrors('name')}"
+          th:errors="*{name}"
+          class="error-msg"
+        ></p>
+      </label>
+      <label for="email"
+        >이메일
+        <input
+          type="text"
+          name="email"
+          id="email"
+          th:field="*{email}"
+          th:classappend="${#fields.hasErrors('email')} ? 'error-field-input'"
+        />
+        <p
+          th:if="${#fields.hasErrors('email')}"
+          th:errors="*{email}"
+          class="error-msg"
+        ></p>
+      </label>
+      <label for="password"
+        >비밀번호
+        <input
+          type="password"
+          name="password"
+          id="password"
+          th:field="*{password}"
+          th:classappend="${#fields.hasErrors('password')} ? 'error-field-input'"
+        />
+        <p
+          th:if="${#fields.hasErrors('password')}"
+          th:errors="*{password}"
+          class="error-msg"
+        ></p>
+      </label>
+      <button type="submit">제출</button>
+    </form>
+  </body>
+</html>
