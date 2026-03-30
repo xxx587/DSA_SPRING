@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>selectall</title>
+    <style>
+        table, tr, th, td {
+            border: solid 1px black;
+            border-collapse: collapse;
+        }
+    </style>
+    <script>
+
+    </script>
+</head>
+<body>
+    <h1>[ 전체 목록 조회 ]</h1>
+    <p th:text="${people}"></p>
+    <table>
+        <tr>
+            <th>번호</th>
+            <th>아이디</th>
+            <th>이름</th>
+            <th>나이</th>
+            <th>삭제</th>
+            <th>수정</th>
+        </tr>
+        <tr th:if="${people == null or people.isEmpty()}">
+            <td colspan="5">조회결과가 없습니다</td>
+        </tr>
+        <tr th:if="${people}" th:each="person, status : ${people}">
+            <td th:text="${status.count}"></td>
+            <td><a th:href="@{/select?id={viewid}(viewid=${person.id})}" th:text="${person.id}"></a></td>
+            <td th:text="${person.name}"></td>
+            <td th:text="${person.age}"></td>
+            <!-- 자바스크립트를 이용해 숨겨진 폼을 통해서 POST방식의 요청 보내기 (삭제) -->
+            <td><button class="delButton" th:data-id="${person.id}">삭제</button></td>
+            <!-- 자바스크립트를 이용해 숨겨진 폼을 통해서 POST방식의 요청 보내기 (수정) -->
+            <td><a th:href="@{/update/{id}(id=${person.id})}">수정</a></td>
+        </tr>
+    </table>
+    <!-- 
+    data-* 속성 사용하기
+    HTML 표준에서 사용할 수 있는 커스텀 데이터 속성
+    HTML 요소에 개발자가 임의로 정의한 데이터 값을 저장하기 위해서 사용
+    요소.dataset을 통해 요소가 가진 data-* 속성을 가져올 수 있다.
+    -->
+    <form th:action="@{/delete}" method="post" id="deleteFormPost"><input type="hidden" name="id"></form>
+</body>
+<script>
+    // 삭제 자바스크립트문
+    document.querySelectorAll('.delButton').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            if(!confirm(id + ' 삭제?')) return;
+
+            // 삭제한다 = deleteFormPost가 id 값을 가지고 submit 되게 만들기
+            const form = document.getElementById('deleteFormPost');
+            form.querySelector('input[name=id]').value = id;
+            form.submit();
+        }
+    )});
+</script>
+</html>

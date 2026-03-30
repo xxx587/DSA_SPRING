@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스토리지 저장</title>
+</head>
+<body>
+    <h1>스토리지 저장</h1>
+    <!-- LocalStorage: 직접 삭제하기 전 까지 영구저장 -->
+    <p>LocalStorage에 저장할 값</p> 
+    <input type="text" name="" id="eleForLS">
+    <!-- SessionStorage: 탭 단위로 저장 -->
+    <p>SessionStorage에 저장할 값</p>
+    <input type="text" name="" id="eleForSS">
+    <button onclick="save()">저장</button>
+</body>
+<script>
+    function save() {
+        const valForLS = document.getElementById('eleForLS').value;
+        const valForSS = document.getElementById('eleForSS').value;
+        localStorage.setItem('val', valForLS);
+        sessionStorage.setItem('val', valForSS);
+        console.log('save() 실행');
+    }
+</script>
+</html>

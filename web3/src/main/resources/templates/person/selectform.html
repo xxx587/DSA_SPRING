@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>select</title>
+  </head>
+  <body>
+    <h1>[ select 레코드 조회를 위한 폼 입력 화면 ]</h1>
+    <form th:action="@{/select}" method="get">
+      <table>
+        <tr>
+          <th>찾을 아이디</th>
+          <td><input type="text" name="id" required /></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+              <input type="submit" value="조회" />
+            </td>
+        </tr>
+      </table>
+    </form>
+  </body>
+</html>

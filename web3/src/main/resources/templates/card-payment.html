@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      .payment-form {
+        width: 300px;
+        padding: 20px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        font-family: sans-serif;
+      }
+
+      .payment-form label {
+        display: block;
+        margin-top: 10px;
+        font-weight: bold;
+      }
+
+      .payment-form input {
+        width: 100%;
+        padding: 8px;
+        margin-top: 4px;
+        border: 1px solid #aaa;
+        border-radius: 5px;
+        font-size: 14px;
+      }
+
+      #payButton {
+        width: 100%;
+        padding: 10px;
+        margin-top: 20px;
+        background: #1e88e5;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-size: 15px;
+      }
+
+      #payButton:hover {
+        background: #1565c0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- 결제 정보 입력 폼 (Demo UI) -->
+    <div class="payment-form">
+      <h2>결제 정보</h2>
+
+      <!-- 카드번호 -->
+      <label for="cardNumber">카드 번호</label>
+      <input
+        type="text"
+        id="cardNumber"
+        placeholder="1234 5678 9012 3456"
+        maxlength="19"
+      />
+
+      <!-- 유효기간 -->
+      <label for="cardExpiry">유효기간 (MM/YY)</label>
+      <input type="text" id="cardExpiry" placeholder="MM / YY" maxlength="5" />
+
+      <!-- CVC -->
+      <label for="cardCVC">CVC</label>
+      <input type="password" id="cardCVC" placeholder="***" maxlength="4" />
+
+      <button id="payButton">결제하기</button>
+    </div>
+
+    <script>
+      //결제화면을 새로고침 해도 입력값 유지해야 하지만, 탭 닫힐때는 삭제되어야 함 >> 세션스토리지에 값 저장
+
+      //입력값을 유지할 대상
+      const cardNumInput = document.getElementById("cardNumber");
+      //입력값을 저장하는 이벤트 할당
+      cardNumInput.addEventListener("input", () => {
+        sessionStorage.setItem("cardNumber", cardNumInput.value);
+      });
+      //저장된 입력값을 읽어와서 요소에 넣어 복원해주기
+      cardNumInput.value = sessionStorage.getItem("cardNumber");
+    </script>
+  </body>
+</html>

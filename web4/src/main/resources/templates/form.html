@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>방명록 폼</title>
+</head>
+<body>
+<h1>[ 방명록 폼 <span th:text="${dto.num == null or dto.num == 0} ? '작성' : '수정'"></span>]</h1>
+<form th:action="${dto.num == null or dto.num == 0} ? @{/write} : @{/update}" method="post" th:object="${dto}">
+    <input type="hidden" name="num" th:field="*{num}">
+    <p>
+        이름
+        <input type="text" name="name" id="name" th:field="*{name}">
+    </p>
+    <p>
+        비밀번호
+        <input type="password" name="password" id="password" required>
+    </p>
+    <p>
+        내용
+        <textarea name="message" id="message" th:field="*{message}"></textarea>
+    </p>
+    <button type="submit" th:text="${dto.num == null or dto.num == 0} ? '작성내용 등록' : '수정내용 등록'"></button>
+    </form>
+</h1>
+</body>
+</html>

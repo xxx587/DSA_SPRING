@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Select</title>
+    <style>
+        table, tr, th, td {
+            border: solid 1px black;
+            border-collapse: collapse;
+        }
+    </style>
+  </head>
+  <body>
+    <h1>[ 아이디로 조회한 결과창 ]</h1>
+    <p th:text="${response}"></p>
+    <div th:if="${response == null}"><span th:text="${id}">없는 아이디 입니다</span></div>
+    <table th:object="${response}" th:if="${response != null}">
+      <tr>
+        <th>아이디</th>
+        <td th:text="*{id}"></td>
+      </tr>
+      <tr>
+        <th>이름</th>
+        <td th:text="*{name}"></td>
+      </tr>
+      <tr>
+        <th>나이</th>
+        <td th:text="*{age}"></td>
+      </tr>
+    </table>
+  </body>
+</html>

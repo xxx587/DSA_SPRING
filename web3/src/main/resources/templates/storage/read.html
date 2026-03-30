@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>스토리지 읽기</title>
+</head>
+<body>
+    <h1>스토리지 읽기</h1>
+    <div id="div"></div>
+    <p id="paragraph"></p>
+    <table id="table"></table>
+    <div class="box"></div>
+    <script>
+        const div = document.getElementById('div');
+        const paragraph = document.getElementById('paragraph');
+        div.innerHTML = `LocalStorage에서 읽어온 값: ${localStorage.getItem('val')}`;
+        paragraph.innerHTML = `SessionStorage에서 읽어온 값: ${sessionStorage.getItem('val')}`;
+    </script>
+</body>
+</html>

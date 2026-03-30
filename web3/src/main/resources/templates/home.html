@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>home</title>
+    <style>
+      span {
+        color: aqua;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>[ Web3 아무튼 대충 홈 화면 ]</h1>
+    <!-- 세션 직접 읽어서 출력하기 -->
+    <p th:if="${session.loginId}" th:text="|${session.loginId}님 로그인 중입니다|"></p>
+    <!-- 컨트롤러에서 세션 읽어서 모델에 담은 값으로 출력하기 -->
+    <p th:if="${loginId}" th:text="|${loginId}님 로그인 중입니다|"></p>
+    <!-- 쿠키에 저장된 이름 띄우기 -->
+    <p th:if="${name != null && name != ''}">쿠키에 저장된 이름은 <span th:text="${name}"></span>입니다.</span></p>
+    <p th:if="${name != null && name != ''}">/ck/count 페이지에 접근한 횟수는 <span th:text="${count}"></span>입니다.</p>
+
+    <p>CRUD 데이터 처리의 기본 기능 (Create Read Update Delete)</p>
+    <p><a th:href="@{/test}">저장 테스트</a></p>
+    <p><a th:href="@{/insertform}">입력받아 저장하기</a></p>
+    <p><a th:href="@{/selectform}">입력받아 조회하기</a></p>
+    <p><a th:href="@{/selectall}">전체 조회하기</a></p>
+    <p><a th:href="@{/deleteform}">삭제하기</a></p>
+    <p><a th:href="@{/updateform}">수정하기</a></p>
+    <p><a th:href="@{/ck/count}">방문 횟수</a></p>
+
+    <ul>
+      <li>웹에서 사용자 인증, 상태유지
+        <ol>
+          <li>세션: 서버가 관리하는 사용자 상태 저장공간
+            <ul>
+              <li><a th:href="@{/ss/session1}">세션에 값 저장</a></li>
+              <li><a th:href="@{/ss/session2}">세션에 저장된 값 읽기</a></li>
+              <li><a th:href="@{/ss/session3}">세션에 저장된 값 삭제</a></li>
+              <li><a th:unless="${session.loginId}" th:href="@{/ss/login}">로그인</a></li>
+              <li><a th:if="${session.loginId}" th:href="@{/ss/logout}">로그아웃</a></li>
+            </ul>
+          </li>
+          <li>쿠키: 브라우저가 서버로부터 전달받아 클라이언트 로컬에 저장하는 작은 데이터
+            <ul>
+              <li><a th:href="@{/ck/cookie1}">쿠키 저장</a></li>
+              <li><a th:href="@{/ck/cookie2}">쿠키 삭제</a></li>
+              <li><a th:href="@{/ck/cookie3}">쿠키 읽기</a></li>
+            </ul>
+          </li>
+          <li>브라우저 스토리지: 프론트엔드가 직접 조작하는 클라이언트 저장소</li>
+          <ul>
+            <li><a th:href="@{/storage/save}">스토리지 저장</a></li>
+            <li><a th:href="@{/storage/read}">스토리지 읽기</a></li>
+            <li><a th:href="@{/storage/delete}">스토리지 삭제</a></li>
+          </ul>
+          <li>토큰: 암호화된 인증정보<pre>로그인에 성공하면 토큰을 발급하여 클라이언트측에 저장(쿠키 또는 브라우저 스토리지) 이후 요청시 토큰과 함께 요청을 보낼 수 있다</pre></li>
+        </ol>
+      </li>
+    </ul>
+  </body>
+</html>

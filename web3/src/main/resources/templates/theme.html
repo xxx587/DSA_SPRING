@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+      /* 기본 스타일 리셋 */
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Pretendard", "Noto Sans KR", sans-serif;
+        transition: background 0.3s, color 0.3s;
+      }
+        /*
+        CSS변수
+        재사용 가능한 값을 정의
+        스타일 전체의 일관성 유지
+        관리 비용 절감
+        */
+
+      /*
+      CSS변수는 --로 시작하는 사용자 정의 속성
+      정의는 :root에 두고 사용은 var()함수로 한다
+
+      javascript를 통해 클래스 토글
+      */
+      :root[data-theme="light"] {
+        --bg-color: #f5f7fa;
+        --text-color: #333;
+      }
+
+      :root[data-theme="dark"] {
+        --bg-color: #1f1f1f;
+        --text-color: #e8e8e8;
+      }
+
+
+      /* 라이트 모드 기본값 */
+      body {
+        background: var(--bg-color);
+        color: var(--text-color);
+      }
+
+      /* 컨테이너 */
+      .theme-box {
+        max-width: 350px;
+        margin: 80px auto;
+        background: rgba(255, 255, 255, 0.7);
+        backdrop-filter: blur(8px);
+        padding: 30px 25px;
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        transition: background 0.3s;
+      }
+
+      /* 다크 모드일 때 컨테이너 */
+      body.dark .theme-box {
+        background: rgba(40, 40, 40, 0.6);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      }
+
+      /* 제목 */
+      .theme-box h2 {
+        margin-top: 0;
+        font-size: 1.4rem;
+        margin-bottom: 20px;
+      }
+
+      /* 버튼 공통 스타일 */
+      .theme-box button {
+        padding: 12px 20px;
+        margin: 5px;
+        border: none;
+        font-size: 1rem;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.25s;
+      }
+
+      /* 라이트 버튼 */
+      #btn-light {
+        background: #ffffff;
+        color: #333;
+        border: 1px solid #ddd;
+      }
+
+      #btn-light:hover {
+        background: #f0f0f0;
+      }
+
+      /* 다크 버튼 */
+      #btn-dark {
+        background: #333;
+        color: #fff;
+      }
+
+      #btn-dark:hover {
+        background: #444;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="theme-box">
+      <h2>테마 선택</h2>
+      <button id="btn-light">라이트 모드</button>
+      <button id="btn-dark">다크모드</button>
+    </div>
+  </body>
+
+  <script>
+    const savedTheme = localStorage.getItem('theme');
+    
+    if (savedTheme === "dark") {
+      document.documentElement.setAttribute('data-theme', savedTheme);
+    }
+
+    document.documentElement.setAttribute('data-theme', 'dark');
+  </script>
+
+</html>

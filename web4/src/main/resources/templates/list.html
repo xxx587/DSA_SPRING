@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>리스트</title>
+    <style>
+        table, tr {
+            border: solid 1px chartreuse;
+            width: 1000px;
+            border-collapse: collapse;
+        }
+        th {
+            width: 60px;
+        }
+
+        th {
+            text-align: right;
+            border: solid 1px chartreuse;
+        }
+        
+        td {
+            text-align: left;
+            border-left: solid 1px chartreuse;
+            border-bottom: solid 1px chartreuse;
+        }
+    </style>
+    <script th:inline="javascript">
+        const msg = /*[[${msg}]]*/ null;
+
+        if (msg) {
+            alert(msg);
+        }
+    </script>
+  </head>
+  <body>
+    <h1>[ 방명록 전체보기 ]</h1>
+    <p><a th:href="@{/write}">글쓰기</a></p>
+    <p th:text="${msg}" style="color: red;">메세지</p>
+    <p th:text="${list}"></p>
+    <table th:each="gb : ${list}">
+      <tr>
+        <th>글 번호</th>
+        <td th:text="${gb.num}"></td>
+      </tr>
+      <tr>
+        <th>이름</th>
+        <td th:text="${gb.name}"></td>
+      </tr>
+      <tr>
+        <th>작성일</th>
+        <td th:text="${gb.inputdate}"></td>
+      </tr>
+      <tr>
+        <th>내용</th>
+        <td><pre th:text="${gb.message}"></td>
+      </tr>
+      <tr>
+        <td colspan="2">
+
+        <form th:action="@{/delete}" method="post">
+            <input type="hidden" name="num" th:value="${gb.num}">
+            <input type="submit" value="삭제">
+            <input type="password" name="password" placeholder="지우고 싶으면 비밀번호 써줘" required>
+        </form>
+        <!-- 밑은 PathVariable 방식 링크 작성 -->
+        <a th:href="@{/update/{num}(num=${gb.num})}">수정</a>
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

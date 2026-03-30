@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>name 입력창</title>
+  </head>
+  <body>
+    <h1>쿠키에 저장할 name 입력</h1>
+    <form th:action="@{/ck/inputname}" method="post">
+      이름입력<input type="text" name="name" id="name" /><input
+        type="submit"
+        value="저장"
+      />
+    </form>
+  </body>
+</html>

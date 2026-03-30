@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>select</title>
+  </head>
+  <body>
+    <h1>[ 삭제결과보기 ]</h1>
+    <p th:text="|삭제를 하려고 입력받았던 아이디는 ${id}입니다|"></p>
+
+    <div th:if="${result}" th:text="|${id}가 삭제되었습니다|"></div>
+    <div th:unless="${result}" th:text="|${id}는 없는 아이디입니다|"></div>
+    <a th:href="@{/selectall}">목록으로 돌아가기</a>
+    <a th:href="@{/}">홈으로 돌아가기</a>
+  </body>
+</html>

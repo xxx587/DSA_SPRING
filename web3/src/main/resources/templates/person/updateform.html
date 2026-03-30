@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>person</title>
+  </head>
+  <body>
+    <h1>[ person 레코드 수정 위한 폼 입력 화면 ]</h1>
+    <form th:action="@{/update}" method="post" th:object="${dto}">
+      <table>
+        <tr>
+          <th>아이디</th>
+          <td><input type="text" name="id" id="id" th:field="*{id}" readonly/></td>
+        </tr>
+        <tr>
+          <th>이름</th>
+          <td>
+            <input type="text" name="name" id="name" th:field="*{name}" />
+          </td>
+        </tr>
+        <tr>
+          <th>나이</th>
+          <td><input type="text" name="age" id="age" th:field="*{age}" /></td>
+        </tr>
+        <tr>
+          <td colspan="2">
+            <input type="submit" value="저장" />
+          </td>
+        </tr>
+      </table>
+    </form>
+  </body>
+</html>
