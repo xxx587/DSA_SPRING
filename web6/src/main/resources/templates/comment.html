@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>댓글보기</title>
+    <style>
+      #comment {
+        width: 600px;
+      }
+
+      #name {
+        width: 50px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>댓글 모아보기</h1>
+    <!-- 댓글 작성 폼 -->
+    <div>
+      <input type="text" id="name" placeholder="작성자명입력하세용">
+      <input type="text" id="comment" placeholder="댓글내용입력하세용">
+      <button id="createComment">저장</button>
+    </div>
+    <!-- 댓글 목록 출력 부분 -->
+    <table>
+      <thead>
+        <tr>
+          <th>번호</th>
+          <th>작성자</th>
+          <th>내용</th>
+          <th>수정</th>
+          <th>삭제</th>
+        </tr>
+      </thead>
+      <tbody id="commentTBody">
+
+      </tbody>
+    </table>
+    <a th:href="@{/}"></a>
+  </body>
+  <script th:inline="javascript">
+    const API_BASE = /*[[ @{/api} ]]*/ '';
+  </script>
+  <script>
+    const tbody = document.getElementById('commentTBody');
+    const createCommentBtn = document.getElementById('createComment');
+    const nameInputEle = document.getElementById('name');
+    const commentInputEle = document.getElementById('comment');
+    document.addEventListener('DOMContentLoaded', () => {
+      // 초기목록 화면에 표시
+      renderList();
+
+      // 버튼에 핸들러 할당
+      createCommentBtn.addEventListener('click', createComment);
+
+      // 댓글 목록에 클릭이 발생했을때 클릭이 발생한 대상에게 이벤트를 부여한다
+      tbody.addEventListener('click', tbodyClickHandler);
+    });
+
+    // 삭제 수정 버튼에 이벤트 부여하기 (함수를 반환하는 함수)
+    // 클릭된대상.addEventListener('click', tbodyClickHandler로부터리턴된함수);
+    function tbodyClickHandler(e) {
+      // 버튼이 어떤 버튼인지 구분하고 이벤트를 부여해야함
+      if (e.target.classList.contains('deleteButton')) {
+        // 댓글을 삭제한다
+        deleteComment(e.target.dataset.num);
+      }
+      if (e.target.classList.contains('updateButton')) {
+        // 댓글 본문을 업데이트하기 위해서 입력받을 수 있도록 바꿔주기
+        updateComment(e.target);
+      }
+    }
+    function deleteComment(num) {
+      // alert('삭제하려는 댓글 번호' + num);
+      fetch(`${API_BASE}/comments/${num}`, {
+        method: 'DELETE'
+      })
+        .then(() => renderList())
+        ;
+    }
+    function updateComment(button) {
+      console.log('업데이트 하려는 댓글의 수정버튼 클릭됨');
+      // 버튼을 감싸고 있는 tr찾기
+      const tr = button.closest('tr');
+      // 갱신할 댓글 요소 번호
+      const numTd = tr.querySelector('.numTd');
+      const num = numTd.textContent;
+      // 갱신할 댓글 요소 본문
+      const commentTd = tr.querySelector('.commentTd');
+      const oldComment = commentTd.textContent;
+      const newComment = prompt('수정할 내용을 입력하세요.', oldComment);
+      if (newComment && newComment.trim() !== '') {
+        // 수정요청 보내기 = 수정api호출
+        fetch(`${API_BASE}/comments/${num}`, {
+          method: 'PATCH'
+          , headers: { 'Content-Type': 'application/json' }
+          , body: JSON.stringify({ comment: newComment })
+        })
+          .then(() => renderList())
+          ;
+      }
+    }
+    function createComment() {
+      // 입력받은 값 읽어오기 (작성자, 댓글 본문)
+      const nameVal = nameInputEle.value.trim();
+      const commentVal = commentInputEle.value.trim();
+      // 입력내용 유효성검사하기 (빈 값이 들어오지 않았는지 정두 ㅎㅎ)
+
+      // fetch요청 하기
+      // url지정 옵션 지정 해서 요청 보내기...
+      // 성공시 처리 -> 입력란 비워주기 및 댓글 목록 갱신
+      fetch(`${API_BASE}/comments`, {
+        method: 'POST'
+        , headers: { 'Content-Type': 'application/json' }
+        , body: JSON.stringify(
+          {
+            name: nameVal
+            , comment: commentVal
+          }
+        )
+      })
+        .then(() => {
+          nameInputEle.value = '';
+          commentInputEle.value = '';
+          renderList();
+        })
+        ;
+    }
+    function renderList() {
+      // GET {{baseUrl}}/api/comments
+      fetch(`${API_BASE}/comments`)
+        .then(res => res.json())
+        .then(list => {
+          tbody.innerHTML = '';
+          list.forEach(element => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+            <td class="numTd">${element.num}</td>
+            <td>${element.name}</td>
+            <td class="commentTd">${element.comment}</td>
+            <td><button class="updateButton" id="updateBtn${element.num}">수정</button></td>
+            <td><button class="deleteButton" data-num=${element.num}>삭제</button></td>
+          `;
+            tbody.appendChild(tr);
+          });
+        })
+        .catch(() => alert('목록 조회 실패'))
+        ;
+    }
+  </script>
+
+
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>추천기능예제</title>
+  </head>
+
+  <body>
+    <h1>추천기능^^</h1>
+    <span id="likeCount">0</span><input type="button" id="likeBtn" value="👍">
+  </body>
+  <script>
+    const likeBtn = document.getElementById('likeBtn');
+    const likeCount = document.getElementById('likeCount');
+
+    likeBtn.addEventListener('click',likeUP);
+    function likeUP() {
+      // 서버로 가서 특정 글(글의 id boardNum = 1) 레코드가 가진 좋아요 컬럼(cnt) 값을 +1 하도록 요청
+      fetch('like', {
+        method: 'POST'
+        , headers:{
+          'Content-Type': 'application/x-www-form-urlencoded'
+        }
+        , body: new URLSearchParams({
+          boardNum: 1 // 추천할 글 번호
+        })
+      })
+        .then(response => response.text())
+        .then(cnt => {
+          likeCount.textContent = cnt;
+        })
+        ;
+    }
+  </script>
+
+</html>

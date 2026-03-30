@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ajax1</title>
+    <style>
+      input {
+        width: 50px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>[ ajax테스트 ]</h1>
+
+    <p><a href="javascript:test1()">서버로 요청 보내기</a><span id="msgArea1"></span></p>
+
+    <script>
+      const msgArea1 = document.getElementById('msgArea1');
+      /*
+        fetch API : URL과 옵션을 인자로 받아 요청을 보내고 Promise객체를 반환한다
+        fetch('URL', 옵션...)
+          .then()
+          .catch();
+      */
+      // test1 GET요청(요청을 처리하는 컨트롤러측 메서드가 무엇을 반환하는가?!)
+      function test1() {
+        alert('test1() 실행 ');
+
+        // 서버에 요청 보내기
+        fetch('ajaxtest1')
+          .then(response => {
+            // 응답이 성공적으로 도착 했는지 확인
+            if (!response.ok) {
+              throw new Error('Response not OK');
+            }
+            console.log(response.ok);
+            console.log(response);
+            alert('실행 성공');
+            return response.text(); // 본문을 읽는 부분
+          })
+          // 이전 then에서 return된 값은 promise에 저장됨 다음 then에서 꺼내 쓸 수 있음
+          .then(data => {
+            console.log(data);
+            msgArea1.textContent = data;
+            throw new Error('걍 강제로 던져봄');
+          })
+          // Promise체인 중간 어느 then에서든 예외가 발생하거나 throw되면 그 이후의 모든then을 건너뛰고 가장 가까운 catch로 이동
+          .catch(error => {
+            msgArea1.textContent = '실패했지롱^^';
+            console.log('실패');
+          });
+
+        alert('이거 언제 실행되게????');
+      }
+
+    </script>
+
+    <p><a href="javascript:test2()">서버로 값 보내기</a><span id="msgArea2"></span></p>
+    <script>
+      // test2() : POST요청 보내기
+      // GET localhost:9999/web6/ajaxtest2?str=클라이언트가보낸값
+      // POST localhost:9999/web6/ajaxtest2
+      // 'Content-type': 'application/x-www-form-urlencoded'
+      //
+      // ?str=클라이언트가보낸값
+      function test2() {
+        fetch('ajaxtest2', {
+          method: 'POST'  // 전송방식 지정
+          // 헤더: 서버가 요청바디를 해석할때 필요한 정보
+          , headers: {
+            'Content-type': 'application/x-www-form-urlencoded'
+          }
+          // URLSearchParams key-value 데이터를 쿼리스트링 형태로 변환해주는 객체
+          , body: new URLSearchParams({ str: '클라이언트에서보낸값' })
+        })
+          .then(response => response.text())
+          .then(result => {
+            document.getElementById('msgArea2').textContent = result;
+          });
+      }
+    </script>
+
+    <p>
+      <input type="number" id="num1">
+      +
+      <input type="number" id="num2">
+      <button onclick="test3()">=</button>
+      <input type="number" id="result1" readonly>
+    </p>
+    <script>
+      function test3() {
+        const data = new URLSearchParams({
+          num1: document.getElementById('num1').value
+          , num2: document.getElementById('num2').value
+        });
+
+        fetch('ajaxtest3', {
+          method: 'POST'
+          , headers: {
+            'Content-type': 'application/x-www-form-urlencoded'
+          }
+          , body: data
+        })
+          .then(response => {
+            if (!response.ok) throw response;
+            return response.text();
+          })
+          .then(result => {
+            document.getElementById('result1').value = result;
+          })
+          .catch(() => {
+            alert('계산실패 ㅜㅜ')
+          });
+      }
+    </script>
+    <input type="text" id="num3">/
+    <input type="text" id="num4">
+    <button onclick="test4()">=</button>
+    <input type="text" id="result2" readonly>
+    <script>
+      function test4() {
+        const data = new URLSearchParams({
+          num3: document.getElementById('num3').value
+          , num4: document.getElementById('num4').value
+        });
+
+        fetch('ajaxtest4', {
+          method: 'POST'
+          , headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          }
+          , body: data
+        }).then(response => {
+          if (!response.ok) throw response;
+          return response.text();
+        }).then(result => {
+          document.getElementById('result2').value = result;
+        }).catch(response => {
+          response.text().then(text => {
+            alert(text);
+          })
+        });
+      }
+    </script>
+  </body>
+
+</html>

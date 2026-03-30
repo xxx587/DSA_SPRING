@@ -1,0 +1,58 @@
+### 공통설정
+@baseUrl = http://localhost:9996/web5
+
+### 시큐리티 로그인 상태 확인
+GET {{baseUrl}}/test/auth
+
+### 로그인 화면띄우는 GET요청
+GET {{baseUrl}}/member/login
+
+### 로그아웃 GET요청
+GET {{baseUrl}}/member/logout
+
+### 로그인 처리
+# 시큐리티가 로그인 시도로 인식하도록 컨텐츠 타입 맞춰줌
+# 폼 데이터로 제공
+POST {{baseUrl}}/member/login
+Content-Type: application/x-www-form-urlencoded
+
+id=555&password=555
+
+
+### 게시글 작성 (생성)
+POST  {{baseUrl}}/api/boards
+Content-Type: application/json
+
+{
+	"title": "api를 사용해 새로 작성한 게시글"
+	, "contents": "api를 사용해 새로 작성한 게시글내용내용내용내용"
+}
+
+
+### 특정 게시글에 댓글 작성하기
+POST {{baseUrl}}/api/boards/9/replies
+Content-Type: application/json
+
+{
+// "boardNum":67,  // 값이 설령 넘어오더라도 URL에서 가리키는 리소스쪽이 대상임
+// "memberId":9,  // 내부적으로 처리할 데이터라면 값을 안 담아도 됨
+  "contents":"restapi로 작성한 댓글"
+}
+
+
+### 특정 게시글에 특정 사용자가 댓글 작성하기
+POST {{baseUrl}}/api/boards/9/replies?id=555
+Content-Type: application/json
+
+{
+// "boardNum":67,  // 값이 설령 넘어오더라도 URL에서 가리키는 리소스쪽이 대상임
+// "memberId":9,  // 내부적으로 처리할 데이터라면 값을 안 담아도 됨
+  "contents":"restapi로 작성한 댓글"
+}
+
+
+# 자신의 게시글 목록을 볼때는 비밀번호가 필요하다면???
+POST {{baseUrl}}/api/members/aaa/boards
+Content-Type: application/x-www-form-urlencoded
+
+password=555

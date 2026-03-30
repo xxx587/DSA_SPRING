@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  </head>
+
+  <body>
+    <h1>[ web5 게시판 ]</h1>
+    <ul>
+      <!-- sec:authorize 인증/권한 기반 조건부 렌더링
+        : isAuthenticated / hasRole / hasAnyRole -->
+      <!-- #authentication 객체
+        #authentication
+        #authentication.name
+        #authentication.principal UserDetails를 불러옴
+        #authentication.authorities 권한목록
+      -->
+      <p th:text="${#authentication}"></p>
+      <p th:text="${#authentication.name}"></p>
+      <p th:text="${#authentication.principal}"></p>
+      <p th:text="${#authentication.authorities}"></p>
+      <!-- 인증정보 없어도 할 수 있는 요청들 -->
+      <th:block sec:authorize="not isAuthenticated()">
+        <li><a th:href="@{/test/auth}">인증상태 확인용url</a></li>
+        <li><a th:href="@{/member/join}">회원가입</a></li>
+        <li><a th:href="@{/member/login}">로그인</a></li>
+      </th:block>
+      <!-- 인증정보 있어야만 할 수 있는 요청들 -->
+      <th:block sec:authorize="isAuthenticated()">
+        <li><a th:href="@{/member/logout}">로그아웃</a></li>
+        <li><a th:href="@{/member/mypage}">마이페이지</a></li>
+        <br>
+        <li><a th:href="@{/board/list}">전체 글 목록</a></li>
+        <br>
+        <li><a th:href="@{/member/list?sort=memberId&direction=asc}">전체 회원 목록 (아이디 기준 정렬)</a></li>
+        <li><a th:href="@{/member/list?sort=email&direction=desc}">전체 회원 목록 (이메일 기준 정렬)</a></li>
+        <li><a th:href="@{/member/list?sort=memberName&direction=asc}">전체 회원 목록 (이름 기준 정렬)</a></li>
+        <li><a th:href="@{/member/test}">회원 추가 테스트</a></li>
+      </th:block>
+
+
+
+    </ul>
+
+  </body>
+
+</html>

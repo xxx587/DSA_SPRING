@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ajax2연습</title>
+  </head>
+
+  <body>
+    <h1>ajax2연습 - 객체로 보내기 받기</h1>
+    <p>1. 서버로 각각의 parameter전달</p>
+    <form id="writeForm1">
+      이름 <input type="text" id="name1">
+      나이 <input type="text" id="age1">
+      전화 <input type="text" id="tel1">
+      <input type="button" value="보내기" id="formButton1">
+    </form>
+    <script>
+      document.getElementById('formButton1').addEventListener('click', formSubmit1);
+      // 1. 개별 파라미터로 전송 @RequestParam기반 바인딩
+      function formSubmit1() {
+        const n = document.getElementById('name1').value;
+        const a = document.getElementById('age1').value;
+        const t = document.getElementById('tel1').value;
+
+        // 유효성검사 (최소한의 입력검증)
+
+        const datas = new URLSearchParams({
+          name: n
+          , age: a
+          , tel: t
+        });
+
+        fetch('insert1', {
+          method: 'POST'
+          , headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          }
+          , body: datas
+        });
+      }
+    </script>
+    <p>2. 서버로 DTO객체로 전달1</p>
+    <form id="writeForm2">
+      이름 <input type="text" id="name2">
+      나이 <input type="text" id="age2">
+      전화 <input type="text" id="tel2">
+      <input type="button" value="보내기" id="formButton2">
+    </form>
+    <script>
+      document.getElementById('formButton2').addEventListener('click', formSubmit2);
+      // 2. 객체 전송 (컨트롤러측에서 DTO와 바인딩 하도록 함)
+      function formSubmit2() {
+        const n = document.getElementById('name2').value;
+        const a = document.getElementById('age2').value;
+        const t = document.getElementById('tel2').value;
+
+        // 유효성검사 (최소한의 입력검증)
+
+        const datas = new URLSearchParams({
+          name: n
+          , age: a
+          , tel: t
+        });
+
+        fetch('insert2', {
+          method: 'POST'
+          , headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          }
+          , body: datas
+        });
+      }
+    </script>
+    <p>3. 서버로 DTO 객체로 전달 2</p>
+    <form id="writeForm3">
+      이름 <input type="text" id="name3" name="name">
+      나이 <input type="text" id="age3" name="age">
+      전화 <input type="text" id="tel3" name="tel">
+      <input type="button" value="보내기" id="formButton3">
+    </form>
+    <script>
+      document.getElementById('formButton3').addEventListener('click', formSubmit3);
+      // 3. form 데이터 객체로
+      function formSubmit3() {
+        const form = document.getElementById('writeForm3');
+        const formData = new FormData(form);
+
+        // 유효성검사 (최소한의 입력검증)
+
+        fetch('insert3', {
+          method: 'POST'
+          // , headers: {
+          //   'Content-Type': 'application/x-www-form-urlencoded'
+          // }   헤더 지정 없이 값 전달
+          , body: formData
+        });
+      }
+    </script>
+    <p>4. 서버로부터 DTO객체를 String으로 받기</p>
+    <p><input type="button" value="서버에서 객체 받기" id="getBt1"></p>
+    <div id="outputDiv"></div>
+    <script>
+      document.getElementById('getBt1').addEventListener('click', getObject1);
+      function getObject1() {
+        fetch('getObject')
+          .then(response => response.text())  // responseBody내 텍스트 얻기
+          .then(text => {
+            document.getElementById('outputDiv').textContent = text;
+          })
+          .catch(e => alert(JSON.stringify(e)))
+          ;
+      }
+    </script>
+
+    <p>5. 서버로부터 DTO객체를 JSON으로 받기</p>
+    <p><input type="button" value="서버에서 객체 받기2" id="getBt2"></p>
+    <div id="outputDiv2"></div>
+    <script>
+      document.getElementById('getBt2').addEventListener('click', getObject2);
+      function getObject2() {
+        fetch('getObject')
+          .then(response => response.json())  // responseBody를 json으로 변환
+          .then(obj => {
+            const content = `
+              받은 객체 : ${obj}<br>
+              받은 객체 : ${JSON.stringify(obj)}<br>
+              이름 : ${obj.name}<br>
+              나이 : ${obj.age}<br>
+              전화 : ${obj.tel}<br>
+            `;
+            document.getElementById('outputDiv2').innerHTML = content;
+          })
+          .catch(e => alert(JSON.stringify(e)))
+          ;
+      }
+    </script>
+
+    <p>6. 서버로부터 DTO객체들을 받기</p>
+    <p><input type="button" value="서버에서 객체들 받기" id="getBt3"></p>
+    <div id="outputDiv3"></div>
+    <script>
+      document.getElementById('getBt3').addEventListener('click', getList);
+      function getList() {
+        fetch('getList')
+          .then(response => response.json())  // responseBody를 json으로 변환
+          .then(people => {
+            console.log(people);
+            let content = `<table>`;
+
+            people.forEach((person, index) => {
+              content += `<tr>
+                <td>${index}</td>
+                <td>${person.name}</td>
+                <td>${person.age}</td>
+                <td>${person.tel}</td>
+                </tr>`;
+            });
+
+            content += `</table>`;
+            document.getElementById('outputDiv3').innerHTML = content;
+          })
+          .catch(e => alert(JSON.stringify(e)))
+          ;
+      }
+    </script>
+    <p>7. 서버로 배열 보내기</p>
+    <p><input type="button" value="서버로 배열 보내기" id="sendArrBtn"></p>
+    <script>
+      document.getElementById('sendArrBtn').addEventListener('click', sendArray);
+      function sendArray() {
+        const ar = ['aaa', 'bbb', 'ccc'];
+        const params = new URLSearchParams();
+
+        ar.forEach(val => params.append('ar', val));
+        fetch('sendArray', {
+          method: 'POST'
+          , headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          }
+          , body: params
+        });
+      }
+    </script>
+    <p>8. 서버로 객체배열 보내기</p>
+    <p><input type="button" value="서버로 배열 보내기" id="sendArrBtn2"></p>
+    <script>
+      // js객체 배열은 form-urlencoded방식에서 DTO자동 바인딩이 안됨
+      // JSON 문자열로 변환해서 전달하고 서버에서 파싱하도록 함
+      const people = [
+        {
+          name: "홍길동",
+          age: "20",
+          tel: "121-121212"
+        },
+        {
+          name: "강감찬",
+          age: "30",
+          tel: "22-22"
+        },
+        {
+          name: "이순신",
+          age: "40",
+          tel: "33-33"
+        }
+      ];
+      document.getElementById('sendArrBtn2').addEventListener('click', sendArrBtn2);
+      function sendArrBtn2() {
+        fetch('sendObjectArr', {
+          method: 'POST'
+          , headers: {
+            'Content-Type': 'application/x-www-form-urlencoded'
+          }, body: new URLSearchParams({
+            ar: JSON.stringify(people)
+          })
+        });
+      }
+    </script>
+    <p>9. 서버로 객체배열 보내기_json구조 유지</p>
+    <p><input type="button" value="서버로 배열 보내기" id="sendArrBtn3"></p>
+    <script>
+      document.getElementById('sendArrBtn3').addEventListener('click',sendJsonArr);
+      function sendJsonArr() {
+        fetch('sendJsonArr',{
+          method:'POST'
+          , headers:{
+            'Content-Type':'application/json' // 달라진 부분
+          }
+          , body: JSON.stringify(people)  // 달라진 부분
+        });
+      }
+    </script>
+  </body>
+
+</html>

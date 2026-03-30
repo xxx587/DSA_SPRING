@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+  </head>
+
+  <body>
+    <h1>Ajax</h1>
+    <p><a th:href="@{/ajax1}">ajax연습 기본데이터타입 및 문자열</a></p>
+    <p><a th:href="@{/ajax2}">ajax연습 객체로 주고받기</a></p>
+    
+    <p><a th:href="@{/like}">추천기능 예제(레코드의 특정 값 변경)</a></p>
+    <p><a th:href="@{/idDuplicate}">id중복확인 예제(기본키 존재여부확인)</a></p>
+    <p><a th:href="@{/commentView}">댓글 예제(레코드 추가)</a></p>
+
+    <script>
+      /*
+        AJAX란?? Asynchronous JavaScript And XML
+        비동기식 자바스크립트와 XML이라는 뜻 -> 현재는 JSON을 더 많이 씀
+
+        페이지 전체를 새로고침 하지 않고, 필요한 데이터만 서버에서 받아와서 DOM을 조작(페이지 일부를 동적으로 변경)하는 방식 자체를 의미
+
+        - 동기: 작업을 요청하고 응답을 받을때 까지 다음 작업을 대기하는 직렬적 방식
+        - 비동기: 요청 후 응답과 상관없이 다음 작업을 계속 진행하고 나중에 결과를 처리하는 병렬적 방식
+      */
+
+      // console.log('요청 시작');
+
+      // setTimeout(()=>{
+      //   console.log("중간 실행내용");
+      // }, 0);    // 타이머가 0이라도 즉시실행이 아님
+
+      // console.log('요청 끝');
+
+      ////////////////////////////
+
+      // Promise객체
+      // 비동기작업에 대한 결과로 받게 될 정보 그리고 그 결과값을 다루는 객체
+
+      /*
+      Promise객체 생성하는 방법 : new Promise(실행함수);
+      */
+
+      const promise = new Promise((resolve, reject) => {
+        // 이 함수는 Promise객체가 생성되는 순간 즉시실행
+        // 함수의 실행결과를 성공으로 판정하고자 하는 경우는 resolve()를 호출
+        // 실패로 판정하면 reject()를 호출하여 Promise의 상태를 결정
+      });
+      console.log('요청 시작');
+      const prom1 = new Promise((resolve, reject) => {
+        console.log('promise내부 실행');
+
+        setTimeout(() => {
+          resolve('데이터도착!');
+          // reject('데이터불러오기 실패!');
+          // resolve가 실행되면 promise의 상태가 성공(fulfilled)으로 확정됨
+          // resolve에 전달한 값은 promise에 저장됨
+          // then은 저장된 값을 전달 받음
+          // reject가 실행되면 promise의 상태가 실패(rejected)로 확정됨
+          // 전달한 값은 promise에 에러 정보로 저장됨
+        }, 1000);
+
+      });
+
+      prom1.then(result=>{
+        console.log('then실행', result);
+        // reject('엥 여기서 실패로??');
+      }).catch(error=>{
+        console.log('실패', error);
+      });
+      console.log('요청 끝');
+
+      /*
+        브라우저에서 HTTP요청은 자바스크립트 실행을 멈추지 않도록 비동기 방식으로 처리된다
+        요청은 지금 보내고 응답은 나중에 받음
+      */
+    </script>
+  </body>
+
+</html>

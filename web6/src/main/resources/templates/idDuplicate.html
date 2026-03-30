@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>아이디 중복확인 예제</title>
+  </head>
+
+  <body>
+    <h1>[ ID 중복확인 기능을 포함한 가입 창 ]</h1>
+    <form>
+      ID <input type="text" id="memberId">
+      <span id="msg"></span>
+      이름 <input type="text" id="name" required>
+      <button type="submit" id="submitBtn" disabled>가입</button>
+    </form>
+    <script>
+      const memberIdInput = document.getElementById('memberId');
+      const msgSpan = document.getElementById('msg');
+      const submitBtn = document.getElementById('submitBtn');
+
+      // 키보드 입력 시마다 검사
+      memberIdInput.addEventListener('keyup', duplicateCheck);
+
+      // 검사 동작
+      function duplicateCheck() {
+        // 길이 체크(최소한의 유효성 검사)
+        const id = memberIdInput.value.trim();
+        if (id.length < 3 || id.length > 10) {  // 유효하지 않은것으로
+          msgSpan.style.color = 'red';
+          msgSpan.textContent = 'ID는 3~10글자로 입력하세요';
+          submitBtn.disabled = true;
+          return;
+        }
+        // 중복검사
+        fetch('idDuplicate', {
+          method: 'POST'
+          , headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
+          , body: new URLSearchParams({ id })
+        })
+          .then(res => res.json()) // 서버에서 boolean반환 가정
+          .then(isDuplicate => {
+            if (isDuplicate) {
+              // 이미 사용중인 ID입니다
+              msgSpan.style.color = 'red';
+              msgSpan.textContent = '이미 사용중인 ID입니다';
+              submitBtn.disabled = true;
+            } else {
+              // 사용 가능한 ID입니다
+              msgSpan.style.color = 'blue';
+              msgSpan.textContent = '사용 가능한 ID입니다';
+              submitBtn.disabled = false;
+            }
+          })
+          ;
+      }
+    </script>
+
+
+  </body>
+
+</html>

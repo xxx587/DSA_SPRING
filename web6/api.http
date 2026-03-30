@@ -1,0 +1,28 @@
+### 공통 설정
+@baseUrl = http://localhost:9997/web6
+
+### 댓글목록 전체 조회
+GET {{baseUrl}}/api/comments
+
+### 댓글 생성
+POST {{baseUrl}}/api/comments
+Content-Type: application/json
+
+{
+  "name":"작성자 이름"
+  , "comment":"restapi로 작성한 새 댓글"
+}
+
+
+### 특정 댓글 삭제
+DELETE {{baseUrl}}/api/comments/5
+
+
+### 특정 댓글 수정
+PATCH {{baseUrl}}/api/comments/13
+Content-Type: application/json
+
+{
+  "num":1,
+  "comment":"restapi로 작성한 내용을 수정함"
+}

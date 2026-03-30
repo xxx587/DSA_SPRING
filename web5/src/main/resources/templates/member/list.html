@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원 목록</title>
+    <style>
+      table,
+      tr,
+      th,
+      td {
+        border: 1px black solid;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>[ 회원 목록 ]</h1>
+    <table>
+      <tr>
+        <td>아이디</td>
+        <td>이름</td>
+        <td>이메일</td>
+        <td>상세확인</td>
+      </tr>
+      <tr th:each="member :${list}">
+        <td th:text="${member.memberId}"></td>
+        <td th:text="${member.memberName}"></td>
+        <td th:text="${member.email}"></td>
+        <!-- PathVariable 패턴 링크 생성 -->
+        <td><a th:href="@{/member/detail/{id}(id = ${member.memberId})}">상세보기</a></td>
+      </tr>
+    </table>
+  </body>
+
+</html>

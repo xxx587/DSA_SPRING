@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>중복 확인 </title>
+  </head>
+
+  <body>
+    <h2>[ 중복 확인 ]</h2>
+    <th:block th:if="${result!= null}">
+      <!-- 사용가능여부: <p th:text="${result}">사용가능여부</p>
+      검색했던 id: <p th:text="${searchId}">사용가능여부</p> -->
+      <!-- 사용가능한 아이디로 결과를 받았을때 보여줄 요소 -->
+      <p th:if="${result}">
+        <span th:text="${searchId}"></span>
+        : 사용가능한 아이디 입니다.
+        <br>
+        <input type="button" value="ID 사용하기" id="useIdBtn" th:data-id="${searchId}">
+      </p>
+
+      <!-- 사용불가능한 아이디로 결과를 받았을때 보여줄 요소 -->
+      <p th:if="${not result}">
+        <span th:text="${searchId}"></span>
+        : 이미 사용중인 아이디 입니다.
+      </p>
+
+    </th:block>
+    <form th:action="@{/member/idCheck}" method="get">
+      <input type="text" name="searchId" id="searchId">
+      <input type="submit" value="검색">
+    </form>
+    <script>
+      // 유효성 검사  (아이디가 존재하는지 검증하는 시점에 시행)
+      // 검색할 아이디를 3~10글자로^^
+      const useIdBtn = document.getElementById('useIdBtn');
+      if (useIdBtn) { // 검색 전에는 버튼 자체가 없음
+        useIdBtn.addEventListener('click', function () {
+          const id = useIdBtn.dataset.id;
+          opener.document.getElementById('memberId').value = id;
+          window.close();
+        })
+      }
+    </script>
+  </body>
+
+</html>
